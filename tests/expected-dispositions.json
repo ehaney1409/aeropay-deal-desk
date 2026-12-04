@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.2.1",
+  "policy_version": "1.2.2",
   "results": [
     {
       "id": "P-01",
@@ -47,9 +47,7 @@
         "Deal Desk",
         "Revenue",
         "Finance",
-        "Risk & Compliance",
-        "CRO",
-        "CFO"
+        "Risk & Compliance"
       ],
       "contribution": -79370
     },
@@ -100,19 +98,15 @@
         "Revenue",
         "Finance",
         "Partnerships",
-        "Risk & Compliance",
-        "CRO",
-        "CFO"
+        "Risk & Compliance"
       ],
       "contribution": -43260
     },
     {
       "id": "P-11",
-      "disposition": "Escalate",
+      "disposition": "Approve - within policy",
       "approvers": [
-        "Deal Desk",
-        "CRO",
-        "CFO"
+        "Deal Desk (auto)"
       ],
       "contribution": 129760
     },
