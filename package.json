@@ -9,6 +9,7 @@
     "slack:simulate": "node scripts/simulate-slack.js"
   },
   "dependencies": {
-    "js-yaml": "4.1.0"
+    "js-yaml": "4.1.0",
+    "@slack/bolt": "^3.22.0"
   }
 }

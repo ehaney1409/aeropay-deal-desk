@@ -1,5 +1,7 @@
-# Slack app manifest for the Deal Desk (create at api.slack.com/apps → From a manifest).
-# Replace https://YOUR-REPLIT-APP with the deployed Replit URL. Requires a workspace admin to install.
+# Slack app manifest for the Deal Desk. api.slack.com/apps → Create New App → From a manifest → paste this.
+# Socket Mode: no public URL or request URLs needed, so it runs from Replit right away.
+# After creating: Basic Information → App-Level Tokens → generate one with connections:write (SLACK_APP_TOKEN),
+# then Install to Workspace (SLACK_BOT_TOKEN). Signing secret is on Basic Information (SLACK_SIGNING_SECRET).
 display_information:
   name: Deal Desk
   description: Submit pricing requests, see economics and routing, and approve exceptions.
@@ -10,29 +12,20 @@ features:
     always_online: true
   slash_commands:
     - command: /dealdesk
-      url: https://YOUR-REPLIT-APP/slack/commands
-      description: Open a pricing request or look one up (/dealdesk P-01)
-      usage_hint: "[request id]"
+      description: Open a new pricing request
       should_escape: false
-  shortcuts:
-    - name: Price this deal
-      type: message
-      callback_id: price_from_message
-      description: Start a pricing request from a message
 oauth_config:
   scopes:
     bot:
       - commands          # /dealdesk
       - chat:write        # post cards, asks and thread replies
-      - chat:write.public # post in #deal-desk without being invited
-      - users:read        # map Slack users to approver roles
-      - usergroups:read   # resolve @dd-finance etc. to members
-      - im:write          # DM sellers about revise / decline
+      - chat:write.public # post in public channels without an invite
+      - users:read        # show who decided
+      - usergroups:read   # resolve approver groups
+      - im:write          # DM sellers
 settings:
   interactivity:
     is_enabled: true
-    request_url: https://YOUR-REPLIT-APP/slack/interactions
-    message_menu_options_url: https://YOUR-REPLIT-APP/slack/options   # HubSpot deal search for the intake form
   org_deploy_enabled: false
-  socket_mode_enabled: false
+  socket_mode_enabled: true
   token_rotation_enabled: false
