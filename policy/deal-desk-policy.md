@@ -36,7 +36,7 @@
 ## 3. Machine-readable policy
 
 ```yaml policy
-version: 1.1.0
+version: 1.2.0
 effective: 2026-12-04
 owner: Revenue Operations (Deal Desk)
 baseline:            # dataset: Economics & Policy §01 (reference only)
@@ -66,7 +66,6 @@ triggers:            # thresholds from dataset §03; approver mapping is a candi
   - {id: high_risk, label: High risk tier, field: risk_tier, op: "==", value: High, approvers: [Risk & Compliance]}
   - {id: return_rate, label: Projected ACH return rate above threshold, field: return_rate, op: ">", value: 0.025, approvers: [Risk & Compliance]}
   - {id: margin_floor, label: Contribution margin below threshold, field: contribution_margin, op: "<", value: 0.45, approvers: [Finance]}
-  - {id: large_tpv, label: Steady monthly TPV above $15M, field: steady_tpv, op: ">", value: 15000000, approvers: [CRO, CFO]}
 dispositions:        # candidate proposal; not stated in dataset policy
   decline_below_cm: 0.0
   revise_below_cm: 0.30
@@ -95,3 +94,4 @@ A trigger may carry `unless: [{field, op, value}, ...]`. The trigger then does n
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-03 | Initial policy from the synthetic dataset, plus candidate routing and floors | Eric (RevOps) | Eric (RevOps) | Baseline: 4 approve, 4 escalate, 2 revise, 2 decline |
 | 1.1.0 | 2026-12-04 | Add CRO/CFO sign-off for deals above $15M steady monthly TPV | Erichaney17 | Erichaney17 | P-05: Decline as proposed → Decline as proposed; route Deal Desk, Revenue, Finance, Risk & Compliance → Deal Desk, Revenue, Finance, Risk & Compliance, CRO, CFO; P-10: Decline as proposed → Decline as proposed; route Deal Desk, Revenue, Finance, Partnerships, Risk & Compliance → Deal Desk, Revenue, Finance, Partnerships, Risk & Compliance, CRO, CFO; P-11: Approve - within policy → Escalate; route Deal Desk (auto) → Deal Desk, CRO, CFO |
+| 1.2.0 | 2026-12-04 | Remove CRO/CFO sign-off for deals above $15M steady monthly TPV | Erichaney17 | Erichaney17 | P-05: Decline as proposed → Decline as proposed; route Deal Desk, Revenue, Finance, Risk & Compliance, CRO, CFO → Deal Desk, Revenue, Finance, Risk & Compliance; P-10: Decline as proposed → Decline as proposed; route Deal Desk, Revenue, Finance, Partnerships, Risk & Compliance, CRO, CFO → Deal Desk, Revenue, Finance, Partnerships, Risk & Compliance; P-11: Escalate → Approve - within policy; route Deal Desk, CRO, CFO → Deal Desk (auto) |
