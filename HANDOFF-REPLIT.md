@@ -1,5 +1,7 @@
 # Hand-off: moving the Deal Desk app to Replit
 
+**Start with `docs/VISION.md` and `docs/screenshots/`.** They show the target look and behavior. The working reference build is in `app/` and runs as static files (`cd app && python3 -m http.server 8000`).
+
 This repo is the source of truth. Replit imports it, hosts the app, and pushes changes back here.
 `app/index.html` was built as a claude.ai artifact. It uses three platform services that do not exist on Replit,
 so each one needs a server-side replacement. Everything else ports as-is: `engine/engine.js`, the policy file,
