@@ -52,3 +52,15 @@ built from `engine/engine.js`) and `slack/manifest.yml`. Socket Mode needs no pu
 4. Submit P-03's terms. Four asks are sent. Reject as Risk: the other three are cancelled and the status is "returned".
 5. Leave transactions blank in the modal. An inline error appears and nothing posts.
 6. Create a request in the web app. The same card and asks appear in Slack.
+
+## Quotes: auto-generate on approval (`quotes/quote-pdf.js`)
+- `generateQuote({ request, policy, commitSha, includeInternal })` returns a PDF Buffer. It **refuses** unless
+  `request.status === 'approved'` and `request.locked_version === request.deal.version`: only locked, current terms are quoted.
+- When a request becomes approved (auto-approve in `triage`, or the last approval in `decide`), set `locked_version = deal.version`,
+  generate the customer quote, and store it with the request. Serve it at `GET /api/requests/:id/quote.pdf`, and add `?internal=1`
+  for the Deal Desk record page, which is restricted to signed-in Deal Desk users.
+- In Slack, after "Terms locked", upload the customer PDF to the request thread (`files.uploadV2`; add the `files:write` scope to the
+  manifest and reinstall), and post the quote number and terms hash.
+- Any later edit to the terms bumps `deal.version`. The old quote no longer matches, so generation refuses until the new version is approved.
+- Every page carries the case-study sample notice. Keep it: this template runs on fictional data and is not an Aeropay offer.
+- Samples: `npm run quotes:samples` writes `quotes/samples/*.pdf` (P-01 counteroffer, P-04, P-11).

@@ -6,10 +6,13 @@
   "scripts": {
     "check": "node scripts/check-policy.js",
     "snapshot": "node scripts/check-policy.js --update-snapshot",
-    "slack:simulate": "node scripts/simulate-slack.js"
+    "slack:simulate": "node scripts/simulate-slack.js",
+    "quotes:samples": "node scripts/generate-sample-quotes.js"
   },
   "dependencies": {
     "js-yaml": "4.1.0",
-    "@slack/bolt": "^3.22.0"
+    "@slack/bolt": "^3.22.0",
+    "pdfkit": "0.15.0",
+    "svg-to-pdfkit": "0.1.8"
   }
 }
