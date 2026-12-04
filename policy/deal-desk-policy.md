@@ -36,7 +36,7 @@
 ## 3. Machine-readable policy
 
 ```yaml policy
-version: 1.0.0
+version: 1.1.0
 effective: 2026-12-03
 owner: Revenue Operations (Deal Desk)
 baseline:            # dataset: Economics & Policy §01 (reference only)
@@ -61,7 +61,7 @@ approver_order: [Deal Desk, Revenue, Finance, Partnerships, Risk & Compliance]
 triggers:            # thresholds from dataset §03; approver mapping is a candidate proposal
   - {id: rate_floor, label: Variable rate below floor, field: variable_rate, op: "<", value: 0.01, approvers: [Revenue]}
   - {id: fixed_fee_floor, label: Fixed fee below floor, field: fixed_fee, op: "<", value: 0.20, approvers: [Revenue]}
-  - {id: minimum_floor, label: Monthly minimum below standard, field: monthly_minimum, op: "<", value: 2500, approvers: [Revenue]}
+  - {id: minimum_floor, label: Monthly minimum below standard, field: monthly_minimum, op: "<", value: 2500, approvers: [Revenue], unless: [{field: contribution_margin, op: ">=", value: 0.60}, {field: merchant_fees, op: "<", value: 5000}]}
   - {id: partner_cap, label: Partner share above cap, field: partner_share, op: ">", value: 0.15, approvers: [Partnerships, Finance]}
   - {id: high_risk, label: High risk tier, field: risk_tier, op: "==", value: High, approvers: [Risk & Compliance]}
   - {id: return_rate, label: Projected ACH return rate above threshold, field: return_rate, op: ">", value: 0.025, approvers: [Risk & Compliance]}
@@ -93,3 +93,4 @@ A trigger may carry `unless: [{field, op, value}, ...]`. The trigger then does n
 | Version | Date | Change | Proposed by | Approved by | Impact on regression set |
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-03 | Initial policy from the synthetic dataset, plus candidate routing and floors | Eric (RevOps) | Eric (RevOps) | Baseline: 4 approve, 4 escalate, 2 revise, 2 decline |
+| 1.1.0 | 2026-12-03 | Deal Desk can approve reduced monthly minimums on high-margin, small deals: `minimum_floor` does not fire when CM ≥ 60% and monthly fees < $5,000. Drafted by the policy agent (1 replay). Risks noted: steady-state margin can overstate year one; a waived minimum leaves no revenue floor. | Eric (RevOps), via agent | Eric (RevOps) | P-07: Escalate → Approve within policy; route Deal Desk, Revenue → Deal Desk (auto). Other 11 deals unchanged. |
