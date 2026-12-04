@@ -23,6 +23,7 @@ oauth_config:
       - users:read        # show who decided
       - usergroups:read   # resolve approver groups
       - im:write          # DM sellers
+      - files:write       # upload the quote PDF into the request thread
 settings:
   interactivity:
     is_enabled: true
