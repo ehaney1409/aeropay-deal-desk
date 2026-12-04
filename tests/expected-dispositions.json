@@ -1,0 +1,122 @@
+{
+  "policy_version": "1.0.0",
+  "results": [
+    {
+      "id": "P-01",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Finance"
+      ],
+      "contribution": 67120
+    },
+    {
+      "id": "P-02",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance"
+      ],
+      "contribution": 11442.5
+    },
+    {
+      "id": "P-03",
+      "disposition": "Revise terms",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance",
+        "Partnerships",
+        "Risk & Compliance"
+      ],
+      "contribution": 2352
+    },
+    {
+      "id": "P-04",
+      "disposition": "Approve - within policy",
+      "approvers": [
+        "Deal Desk (auto)"
+      ],
+      "contribution": 5995
+    },
+    {
+      "id": "P-05",
+      "disposition": "Decline as proposed",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance",
+        "Risk & Compliance"
+      ],
+      "contribution": -79370
+    },
+    {
+      "id": "P-06",
+      "disposition": "Revise terms",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance",
+        "Partnerships",
+        "Risk & Compliance"
+      ],
+      "contribution": 14140
+    },
+    {
+      "id": "P-07",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Revenue"
+      ],
+      "contribution": 1149.2
+    },
+    {
+      "id": "P-08",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance"
+      ],
+      "contribution": 11986
+    },
+    {
+      "id": "P-09",
+      "disposition": "Approve - within policy",
+      "approvers": [
+        "Deal Desk (auto)"
+      ],
+      "contribution": 42800
+    },
+    {
+      "id": "P-10",
+      "disposition": "Decline as proposed",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance",
+        "Partnerships",
+        "Risk & Compliance"
+      ],
+      "contribution": -43260
+    },
+    {
+      "id": "P-11",
+      "disposition": "Approve - within policy",
+      "approvers": [
+        "Deal Desk (auto)"
+      ],
+      "contribution": 129760
+    },
+    {
+      "id": "P-12",
+      "disposition": "Approve - within policy",
+      "approvers": [
+        "Deal Desk (auto)"
+      ],
+      "contribution": 8312
+    }
+  ]
+}

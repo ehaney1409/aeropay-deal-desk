@@ -1,0 +1,30 @@
+name: Deal Desk policy check
+on:
+  pull_request:
+    paths: ['policy/**', 'data/**', 'engine/**', 'tests/**', 'scripts/**']
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - name: Replay regression deals against the proposed policy
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git show origin/${{ github.base_ref }}:policy/deal-desk-policy.md > /tmp/base-policy.md
+            node scripts/check-policy.js --base /tmp/base-policy.md | tee impact.md
+          else
+            node scripts/check-policy.js | tee impact.md
+          fi
+      - name: Post impact table on the pull request
+        if: github.event_name == 'pull_request'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file impact.md
