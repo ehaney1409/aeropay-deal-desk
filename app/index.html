@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeropay Deal Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a deal desk's working console: clinical, exact, money-first.
+   IDEA: a policy changelog. Every number carries the policy version it ran under.
+   PICTURE: the deal ledger itself, with each deal's route drawn as approver chips; a green band carries the live version.
+   COLOUR and TYPE: white, ink #0b0b10, signal green #00a862 band, mist #eafaf2; night #07130d. Space Grotesk 500 + Inter.
+   LAYOUT: green status band, then tabs, then one working view at a time; tables scroll sideways on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5b6168,#9fb3a7);--line:light-dark(#e3e6e8,#1d3328);--mist:light-dark(#eafaf2,#0d2419);--green:#00a862;--band:light-dark(#00a862,#0b3d26);--bandink:#ffffff;--amber:light-dark(#b36b00,#f0b45a);--amberbg:light-dark(#fff4e0,#33260f);--red:light-dark(#c62828,#ff7a7a);--redbg:light-dark(#fde8e8,#3a1414);--orange:light-dark(#c2410c,#ff9b62);--orangebg:light-dark(#ffedd5,#3a200f);--card:light-dark(#ffffff,#0a1b12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:var(--bandink);padding:clamp(20px,3vw,36px) max(4vw,16px) 0}
+.band .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+.band h1{font-size:clamp(30px,4.4vw,46px)}
+.band .sub{opacity:.9;margin-top:6px;font-size:14px}
+.ver{display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.ver i{width:8px;height:8px;border-radius:50%;background:#b9ffd9;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;max-width:1240px;margin:24px auto 0;background:rgba(255,255,255,.25);border-radius:12px 12px 0 0;overflow:hidden}
+.kpi{background:var(--band);padding:14px 16px}
+.kpi b{display:block;font:500 clamp(22px,3vw,30px)/1.1 "Space Grotesk",sans-serif}
+.kpi span{font-size:13px;opacity:.9}
+nav.tabs{display:flex;gap:4px;max-width:1240px;margin:0 auto;overflow-x:auto}
+nav.tabs a{color:var(--bandink);text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;opacity:.85}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.preview{display:none;max-width:1240px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:var(--amberbg);color:var(--amber);font-weight:600;align-items:center;gap:12px;flex-wrap:wrap}
+.preview.on{display:flex}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Aeropay Deal Desk</h1>
+      <div class="sub">Enterprise pricing approvals, run from a versioned policy file. Fictional case data.</div>
+    </div>
+    <div class="ver" id="verChip"><i></i><span id="verText">Loading policy…</span></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <nav class="tabs" aria-label="Views">
+    <a href="#requests" data-v="requests">Requests</a>
+    <a href="#deal" data-v="deal">Deal deep dive</a>
+    <a href="#policy" data-v="policy">Policy file</a>
+    <a href="#agent" data-v="agent">Policy agent</a>
+  </nav>
+</header>
+<div style="padding:0 max(4vw,16px)"><div class="preview" id="previewBar"><span id="previewText"></span><button id="previewOff">Back to live policy</button></div></div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+section.view{display:none}section.view.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.head h2{font-size:clamp(22px,2.6vw,30px)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;font-size:12px;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}#reqTable td:first-child{white-space:nowrap}tr.click:hover td{background:var(--mist)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-approve{background:var(--mist);color:var(--green)}.p-escalate{background:var(--amberbg);color:var(--amber)}
+.p-revise{background:var(--orangebg);color:var(--orange)}.p-decline{background:var(--redbg);color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.chip.trig{border-color:transparent;background:var(--redbg);color:var(--red)}
+.cmbar{display:flex;align-items:center;gap:8px;min-width:120px}
+.cmbar .t{flex:1;height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.cmbar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.cmbar .t u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.legend{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<main>
+<section class="view" id="v-requests">
+  <div class="head"><h2 id="reqTitle">12 pricing requests, routed by policy</h2><span class="small mute" id="reqMeta"></span></div>
+  <div class="scroll"><table id="reqTable"></table></div>
+  <p class="legend">Steady-state monthly economics at full ramp. The marker on each margin bar is the policy's margin floor. Select a row to open its deep dive. Sample data from the synthetic case workbook.</p>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.panel h3{font-size:17px;margin-bottom:10px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form label{display:grid;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
+.form input,.form select{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:42px}
+.form input.changed{border-color:var(--amber);background:var(--amberbg)}
+.verdict{margin-top:14px;padding:12px;border-radius:10px;background:var(--mist)}
+.verdict.warn{background:var(--amberbg)}
+.scen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.scen div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+.scen b{display:block;font:500 clamp(20px,2.4vw,26px)/1.1 "Space Grotesk",sans-serif;margin-top:4px}
+.scen span{font-size:12px;color:var(--mute)}
+.scen i{display:block;width:24px;height:4px;border-radius:2px;margin-bottom:6px}
+@media(max-width:700px){.scen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.heat td{padding:6px 4px;text-align:center;font-size:12px;border:1px solid var(--bg);font-variant-numeric:tabular-nums}
+.heat th{text-align:center;padding:6px 4px}
+.heat td.cur{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+</style>
+<section class="view" id="v-deal">
+  <div class="head"><h2 id="dealTitle">Deal deep dive</h2>
+    <label class="small mute">Request <select id="dealSel" style="min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px"></select></label></div>
+  <div class="grid2">
+    <div>
+      <div class="panel">
+        <h3>Terms (edit to test a change)</h3>
+        <div class="form" id="termForm"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button id="resetTerms">Reset to submitted v1</button></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Counteroffer</h3>
+        <div class="form" id="counterForm"></div>
+        <p class="small mute" id="counterNote" style="margin:10px 0 0"></p>
+      </div>
+    </div>
+    <div>
+      <div class="scen" id="scen"></div>
+      <div class="panel"><h3>Year-one contribution by month</h3><div class="fig" id="chart"><svg id="chartSvg" role="img" aria-label="Monthly contribution by scenario"></svg></div></div>
+      <div class="panel" style="margin-top:16px"><h3>Margin sensitivity: variable rate × fixed fee</h3>
+        <div class="scroll"><table class="heat" id="heat"></table></div>
+        <p class="legend" style="margin-top:8px">Steady-state CM using the current terms. Green clears the margin floor, amber is below it, red is negative. The outlined cell is the current terms.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.md{max-width:860px}
+.md h1{font-size:30px;margin:8px 0 12px}.md h2{font-size:22px;margin:28px 0 10px}
+.md table{margin:8px 0 16px}.md pre{background:var(--mist);padding:14px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+.md code{font-size:13px}.md blockquote{margin:0;padding:8px 16px;border-left:4px solid var(--green);background:var(--mist);border-radius:0 8px 8px 0}
+.sync{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.sync div{border:1px solid var(--line);border-radius:10px;padding:12px}
+.sync span{font-size:12px;color:var(--mute);display:block}
+.sync b{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.sync{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-policy">
+  <div class="head"><h2>Policy file</h2><a class="small" id="repoLink" href="#policy" style="color:var(--green)"></a></div>
+  <div class="sync" id="sync"></div>
+  <article class="md" id="md"></article>
+</section>
+
+<style>
+.agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.agent{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:110px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.presets button{font-size:13px;min-height:36px;padding:6px 10px;text-align:left}
+.log{font-size:13px;color:var(--mute);margin-top:10px;min-height:20px}
+.prop{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card)}
+.prop h3{font-size:17px}
+.prop .meta{font-size:12px;color:var(--mute);margin:4px 0 8px}
+.prop ul{margin:6px 0;padding-left:18px}
+.diff td{padding:6px 8px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.st-pending{background:var(--amberbg);color:var(--amber)}.st-approved{background:var(--mist);color:var(--green)}
+.st-rejected{background:var(--redbg);color:var(--red)}.st-committed{background:var(--green);color:#fff}
+details summary{cursor:pointer;font-weight:600;margin-top:8px}
+.err{color:var(--red);font-size:13px;white-space:pre-wrap}
+</style>
+<section class="view" id="v-agent">
+  <div class="head"><h2>Policy agent: propose, replay, approve</h2><span class="small mute">Nothing changes the live policy until a named person approves it and the change is committed to GitHub.</span></div>
+  <div class="agent">
+    <div>
+      <div class="panel">
+        <h3>Describe a change in plain English</h3>
+        <textarea id="ask" placeholder="e.g. Deals above $15M monthly TPV need CRO and CFO sign-off, even when they're within policy."></textarea>
+        <div class="presets" id="presets"></div>
+        <div class="row"><button class="primary" id="runAgent">Draft and test the change</button><button id="editYaml">Edit YAML by hand</button></div>
+        <div class="log" id="agentLog" aria-live="polite"></div>
+      </div>
+      <div class="panel" id="draftPanel" style="margin-top:16px;display:none"></div>
+    </div>
+    <div>
+      <h3 style="font-size:19px;margin-bottom:10px">Proposals and decisions</h3>
+      <div id="props"><p class="mute small">No proposals yet.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="js-yaml.min.js"></script>
+<script src="marked.umd.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const E = window.DealDeskEngine;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = (x, d=0) => (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US', {maximumFractionDigits:d, minimumFractionDigits:d});
+const usdk = x => Math.abs(x) >= 1e6 ? (x<0?'−$':'$') + (Math.abs(x)/1e6).toFixed(2) + 'M' : (x<0?'−$':'$') + (Math.abs(x)/1e3).toFixed(1) + 'k';
+const pct = (x, d=1) => (x*100).toFixed(d) + '%';
+const pillClass = d => d.startsWith('Approve') ? 'p-approve' : d === 'Escalate' ? 'p-escalate' : d.startsWith('Revise') ? 'p-revise' : 'p-decline';
+
+const S = { md:null, policy:null, sync:null, live:null, deals:[], edits:{}, counters:{}, preview:null, sel:'P-01', proposals:[], draft:null, db:null, user:null, sample:null, me:null, names:{} };
+
+function parsePolicyMd(md) {
+  const p = jsyaml.load(E.extractPolicyYaml(md));
+  const errs = E.validatePolicy(p);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return p;
+}
+const activePolicy = () => S.preview ? S.preview.policy : S.policy;
+const dealTerms = id => Object.assign({}, S.deals.find(d => d.id === id), S.edits[id] || {});
+
+/* ---------- header ---------- */
+function renderHeader() {
+  const p = activePolicy(); if (!p) return;
+  const res = S.deals.map(d => E.evaluate(dealTerms(d.id), p));
+  const n = k => res.filter(r => r.disposition.startsWith(k)).length;
+  const fees = res.reduce((s, r) => s + r.merchant_fees, 0), co = res.reduce((s, r) => s + r.contribution, 0);
+  const autoFees = res.filter(r => r.disposition.startsWith('Approve')).length;
+  $('#kpis').innerHTML = [
+    [usdk(co) + '/mo', 'portfolio contribution, ' + pct(co / fees) + ' margin'],
+    [autoFees + ' of ' + res.length, 'approved by Deal Desk automatically'],
+    [n('Escalate') + ' escalate', n('Revise') + ' revise · ' + n('Decline') + ' decline'],
+    ['v' + esc(p.version), S.preview ? 'previewing proposal' : (S.sync && S.sync.commit_sha ? 'commit ' + esc(S.sync.commit_sha.slice(0,7)) : 'bundled seed policy')],
+  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#verText').textContent = S.preview ? `Previewing v${p.version}` : `Policy v${p.version}` + (S.sync && S.sync.repo ? ` · ${S.sync.repo}` : '');
+  $('#previewBar').classList.toggle('on', !!S.preview);
+  if (S.preview) $('#previewText').textContent = `Previewing proposal "${S.preview.title}" (v${p.version}). It is not live until approved and committed.`;
+}
+
+/* ---------- requests ---------- */
+function renderRequests() {
+  const p = activePolicy(); if (!p) return;
+  const floor = (p.triggers.find(t => t.field === 'contribution_margin') || {}).value ?? 0.45;
+  const rows = S.deals.map(d => E.evaluate(dealTerms(d.id), p));
+  $('#reqMeta').textContent = `Evaluated under policy v${p.version}` + (S.preview ? ' (preview)' : '');
+  $('#reqTable').innerHTML = `<thead><tr><th>ID</th><th>Client</th><th>Risk</th><th class="num">Fees/mo</th><th class="num">Contribution/mo</th><th>Margin</th><th>Triggers</th><th>Disposition</th><th>Route</th></tr></thead><tbody>` +
+    rows.map(r => {
+      const cm = r.contribution_margin, w = Math.max(0, Math.min(1, cm / 0.8)) * 100;
+      const col = cm < 0 ? 'var(--red)' : cm < floor ? 'var(--amber)' : 'var(--green)';
+      const edited = S.edits[r.id] && Object.keys(S.edits[r.id]).length ? ' <span class="chip" title="Terms edited in this session">edited</span>' : '';
+      return `<tr class="click" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(r.id)}</b></td><td>${esc(r.deal.client)}${edited}<div class="small mute">${esc(r.deal.segment)}</div></td><td>${esc(r.deal.risk_tier)}</td>
+      <td class="num">${usd(r.merchant_fees)}</td><td class="num">${usd(r.contribution)}</td>
+      <td><div class="cmbar"><div class="t"><i style="width:${w}%;background:${col}"></i><u style="left:${floor/0.8*100}%"></u></div><span class="num" style="color:${col};font-weight:600">${pct(cm)}</span></div></td>
+      <td><div class="chips">${r.triggers.map(t => `<span class="chip trig" title="${esc(t.label)}">${esc(t.id.replace(/_/g,' '))}</span>`).join('') || '<span class="mute small">none</span>'}</div></td>
+      <td><span class="pill ${pillClass(r.disposition)}">${esc(r.disposition)}</span></td>
+      <td><div class="chips">${r.approvers.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div></td></tr>`;
+    }).join('') + '</tbody>';
+}
+$('#reqTable').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { S.sel = tr.dataset.id; location.hash = 'deal'; } });
+$('#reqTable').addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-id]'); if (tr) { S.sel = tr.dataset.id; location.hash = 'deal'; } } });
+
+/* ---------- deal deep dive ---------- */
+const TERMS = [['steady_tpv','Steady TPV ($/mo)',1],['steady_txns','Steady txns (/mo)',1],['variable_rate','Variable rate (%)',100],['fixed_fee','Fixed fee ($/txn)',1],
+  ['monthly_minimum','Monthly minimum ($)',1],['partner_share','Partner share (%)',100],['return_rate','ACH return rate (%)',100],['launch_month','Launch month',1]];
+const SC = [['Proposed','#00a862'],['Downside','#c62828'],['Counteroffer','#2563eb'],['Counter + downside','#b36b00']];
+
+function renderDeal() {
+  const p = activePolicy(); if (!p) return;
+  const base = S.deals.find(d => d.id === S.sel); const d = dealTerms(S.sel);
+  $('#dealSel').innerHTML = S.deals.map(x => `<option value="${esc(x.id)}"${x.id === S.sel ? ' selected' : ''}>${esc(x.id)} · ${esc(x.client)}</option>`).join('');
+  $('#dealTitle').textContent = `${base.client}: ${base.segment}, ${base.risk_tier} risk`;
+  const ed = S.edits[S.sel] || {};
+  $('#termForm').innerHTML = TERMS.map(([k, l, m]) => `<label>${l}<input type="number" step="any" data-k="${k}" data-m="${m}" value="${+(d[k]*m).toFixed(6)}" class="${k in ed ? 'changed' : ''}"></label>`).join('') +
+    `<label>Risk tier<select data-k="risk_tier">${['Low','Medium','High'].map(t => `<option${t === d.risk_tier ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  const r = E.evaluate(d, p), r0 = E.evaluate(base, p);
+  const changed = Object.keys(ed).length > 0;
+  const v = $('#verdict'); v.className = 'verdict' + (changed ? ' warn' : '');
+  v.innerHTML = `<span class="pill ${pillClass(r.disposition)}">${esc(r.disposition)}</span> <b style="margin-left:6px">${pct(r.contribution_margin)} margin</b> · ${usd(r.contribution)}/mo
+    <div class="small" style="margin-top:6px">Route: ${r.approvers.map(esc).join(' → ')}</div>
+    ${r.triggers.length ? `<div class="small mute" style="margin-top:4px">${r.triggers.map(t => esc(t.label)).join(' · ')}</div>` : ''}
+    ${r.uplift_bps > 0 ? `<div class="small" style="margin-top:4px">Needs +${r.uplift_bps.toFixed(1)} bps of TPV in fees to clear the margin floor.</div>` : ''}
+    ${changed ? `<div class="small" style="margin-top:8px"><b>These terms differ from submitted v${esc(base.version)}.</b> Under the change-control rule this creates v${base.version + 1}, which voids earlier approvals. It was ${esc(r0.disposition)}; it routes again to: ${r.approvers.map(esc).join(', ')}.</div>` : ''}`;
+
+  const ctr = S.counters[S.sel] ?? base.counteroffer ?? {};
+  $('#counterForm').innerHTML = [['variable_rate','Rate (%)',100],['fixed_fee','Fixed fee ($)',1],['monthly_minimum','Minimum ($)',1],['partner_share','Partner share (%)',100]]
+    .map(([k, l, m]) => `<label>${l}<input type="number" step="any" data-c="${k}" data-m="${m}" placeholder="${+(d[k]*m).toFixed(4)}" value="${typeof ctr[k] === 'number' ? +(ctr[k]*m).toFixed(6) : ''}"></label>`).join('');
+  $('#counterNote').textContent = ctr.rationale || 'Leave a field blank to keep the current term.';
+
+  const scen = [d, E.downside(d, p), E.withCounter(d, ctr), E.downside(E.withCounter(d, ctr), p)].map(x => E.yearOne(x, p));
+  const cs = E.evaluate(E.withCounter(d, ctr), p);
+  $('#scen').innerHTML = scen.map((y, i) => `<div><i style="background:${SC[i][1]}"></i><span>${SC[i][0]}</span><b>${usdk(y.total.contribution)}</b>
+    <span>${pct(y.total.contribution_margin)} margin · ${y.total.active_months} active mo${y.total.minimum_months ? ' · min binds ' + y.total.minimum_months + ' mo' : ''}</span>
+    ${i === 2 ? `<span style="display:block">Steady: ${pct(cs.contribution_margin)} · ${esc(cs.disposition)}</span>` : ''}${i > 0 ? `<span style="display:block">${y.total.contribution - scen[0].total.contribution >= 0 ? '+' : ''}${usdk(y.total.contribution - scen[0].total.contribution)} vs proposed</span>` : ''}</div>`).join('');
+  drawChart(scen);
+  drawHeat(d, p);
+}
+function drawChart(scen) {
+  const svg = $('#chartSvg'); const W = svg.clientWidth || 600, H = svg.clientHeight || 300;
+  const pad = {l: 64, r: 12, t: 12, b: 28}; const all = scen.flatMap(s => s.rows.map(r => r.contribution));
+  const lo = Math.min(0, ...all), hi = Math.max(1, ...all);
+  const x = m => pad.l + (m - 1) / 11 * (W - pad.l - pad.r), y = v => pad.t + (hi - v) / (hi - lo) * (H - pad.t - pad.b);
+  const ticks = [lo, lo + (hi - lo) / 2, hi].filter((v, i, a) => a.indexOf(v) === i);
+  let g = ticks.map(t => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pad.l - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${usdk(t)}</text>`).join('');
+  if (lo < 0) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-opacity=".4"/>`;
+  for (let m = 1; m <= 12; m++) if (W > 520 || m % 3 === 1) g += `<text x="${x(m)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--mute)">M${m}</text>`;
+  scen.forEach((s, i) => { g += `<polyline fill="none" stroke="${SC[i][1]}" stroke-width="2.5" stroke-linejoin="round" points="${s.rows.map(r => x(r.month) + ',' + y(r.contribution)).join(' ')}"/>`; });
+  svg.innerHTML = g;
+}
+const chartRO = new ResizeObserver(() => { if (S.policy && $('#v-deal').classList.contains('on')) renderDeal(); });
+chartRO.observe($('#chart'));
+function drawHeat(d, p) {
+  const floor = (p.triggers.find(t => t.field === 'contribution_margin') || {}).value ?? 0.45;
+  const rates = []; for (let r = 0.007; r <= 0.01351; r += 0.0005) rates.push(+r.toFixed(4));
+  const fees = [0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.30];
+  const near = (arr, v) => arr.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+  const cr = near(rates, d.variable_rate), cf = near(fees, d.fixed_fee);
+  $('#heat').innerHTML = `<thead><tr><th>Rate ↓ / fee →</th>${fees.map(f => `<th>$${f.toFixed(2)}</th>`).join('')}</tr></thead><tbody>` + rates.map(r => `<tr><th>${pct(r, 2)}</th>${fees.map(f => {
+    const cm = E.steadyState(Object.assign({}, d, {variable_rate: r, fixed_fee: f}), p).contribution_margin;
+    const bg = cm < 0 ? 'var(--redbg)' : cm < floor ? 'var(--amberbg)' : 'var(--mist)';
+    return `<td class="${r === cr && f === cf ? 'cur' : ''}" style="background:${bg}">${pct(cm)}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
+}
+$('#dealSel').addEventListener('change', e => { S.sel = e.target.value; renderDeal(); });
+$('#termForm').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (!k) return; const base = S.deals.find(d => d.id === S.sel);
+  const val = k === 'risk_tier' ? e.target.value : parseFloat(e.target.value) / parseFloat(e.target.dataset.m);
+  if (k !== 'risk_tier' && !isFinite(val)) return;
+  S.edits[S.sel] = S.edits[S.sel] || {};
+  if (val === base[k] || (typeof val === 'number' && Math.abs(val - base[k]) < 1e-12)) delete S.edits[S.sel][k]; else S.edits[S.sel][k] = val;
+  renderAll();
+});
+$('#counterForm').addEventListener('change', e => {
+  const k = e.target.dataset.c; if (!k) return; const base = S.deals.find(d => d.id === S.sel);
+  const cur = Object.assign({}, S.counters[S.sel] ?? base.counteroffer ?? {});
+  const v = parseFloat(e.target.value); if (e.target.value === '' || !isFinite(v)) delete cur[k]; else cur[k] = v / parseFloat(e.target.dataset.m);
+  cur.rationale = 'Counter edited in this session.'; S.counters[S.sel] = cur; renderDeal();
+});
+$('#resetTerms').addEventListener('click', () => { delete S.edits[S.sel]; delete S.counters[S.sel]; renderAll(); });
+
+/* ---------- policy file ---------- */
+marked.use({ renderer: {
+  html(h) { return esc(typeof h === 'string' ? h : (h && h.text) || ''); },
+  link(href, title, text) { const h = typeof href === 'object' ? href.href : href; const t = typeof href === 'object' ? href.text : text; return /^https:\/\//.test(h || '') ? `<a href="${esc(h)}">${t}</a>` : t; },
+}});
+function renderPolicy() {
+  if (!S.md) return;
+  const s = S.sync || {};
+  $('#sync').innerHTML = `<div><span>Live version</span><b>v${esc(S.policy.version)}</b></div>
+    <div><span>Source</span><b>${s.repo ? esc(s.repo) + ' @ ' + esc((s.commit_sha || '').slice(0, 7)) : 'Seed copy bundled with this app'}</b></div>
+    <div><span>Last synced</span><b>${s.synced_at ? esc(new Date(s.synced_at).toLocaleString()) : 'Not yet synced from GitHub'}</b></div>`;
+  const url = s.repo && /^[\w.-]+\/[\w.-]+$/.test(s.repo) ? `https://github.com/${s.repo}/blob/main/policy/deal-desk-policy.md` : '';
+  const a = $('#repoLink'); a.textContent = url ? 'Open on GitHub ↗' : ''; if (url) a.href = url;
+  $('#md').innerHTML = marked.parse(S.md);
+}
+
+/* ---------- agent ---------- */
+const PRESETS = [
+  'Deals above $15M steady monthly TPV need CRO and CFO sign-off, even when they are otherwise within policy.',
+  'Let Deal Desk approve a waived or reduced monthly minimum without Revenue when margin is at least 60% and monthly fees are under $5,000.',
+  'Review the current policy and the 12 outcomes, and propose the single highest-value change.',
+  'Raise the partner share cap to 20% but add Finance as a required approver for any partner deal under 40% margin.',
+];
+$('#presets').innerHTML = PRESETS.map((p, i) => `<button data-i="${i}">${esc(p)}</button>`).join('');
+$('#presets').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) $('#ask').value = PRESETS[b.dataset.i]; });
+
+function outcomesTable(p) {
+  return S.deals.map(d => { const r = E.evaluate(d, p); return `${r.id} ${d.client} | TPV ${d.steady_tpv} | fees ${Math.round(r.merchant_fees)} | CM ${pct(r.contribution_margin)} | ${r.disposition} | ${r.approvers.join(', ')} | triggers: ${r.triggers.map(t => t.id).join(', ') || 'none'}`; }).join('\n');
+}
+function replay(yamlText) {
+  let p; try { p = jsyaml.load(yamlText); } catch (e) { return { ok: false, errors: ['YAML parse error: ' + e.message] }; }
+  const errs = E.validatePolicy(p); if (errs.length) return { ok: false, errors: errs };
+  const imp = E.impact(S.deals, S.policy, p);
+  return { ok: true, policy: p, impact: imp, changed: imp.filter(x => x.changed).map(x => `${x.id}: ${x.before.disposition} → ${x.after.disposition}; route ${x.before.approvers.join(', ')} → ${x.after.approvers.join(', ')}`) };
+}
+async function runAgent() {
+  const ask = $('#ask').value.trim(); if (!ask) { $('#agentLog').textContent = 'Describe the change first.'; return; }
+  if (!S.sample) { $('#agentLog').textContent = 'The agent is unavailable in this view. Use "Edit YAML by hand" instead.'; return; }
+  const btn = $('#runAgent'); btn.disabled = true; let calls = 0;
+  $('#agentLog').textContent = 'Reading the policy and the 12 outcomes…';
+  const currentYaml = E.extractPolicyYaml(S.md);
+  const prompt = `You are the Deal Desk policy agent for Aeropay (fictional case). You maintain a pricing-approval policy written as YAML.
+CURRENT POLICY (v${S.policy.version}):
+${currentYaml}
+SCHEMA: trigger fields: ${E.FIELDS.join(', ')}. ops: ${E.OPS.join(' ')}. A trigger can carry "unless": [{field, op, value}], and it is suppressed when ALL of those conditions hold. Rates are decimals (1% = 0.01). Disposition order: CM < decline_below_cm → Decline; CM < revise_below_cm → Revise; any trigger fired → Escalate; else auto-approve. Any new approver name must also appear in approver_order.
+CURRENT OUTCOMES on the 12 regression deals:
+${outcomesTable(S.policy)}
+CHANGE REQUEST: ${ask}
+RULES: Change only what the request needs. Keep every other key and value exactly. Do not change dataset-sourced costs, loss rates or ramp unless asked explicitly. Bump the version (minor for rule or threshold changes, patch for label-only edits) and set effective to ${new Date().toLocaleDateString('en-CA')}. Never remove Risk & Compliance review for High risk. If asked to, still draft the change but put the concern first under risks.
+Before answering, call replay_policy with your full revised YAML. Fix any errors, then confirm the impact matches the intent. You may call it up to 3 times.
+Answer with JSON only: {"title": short title, "summary": one sentence, "rationale": 2-3 sentences on why it's sound, "risks": [short strings], "policy_yaml": the complete revised YAML (no code fences)}`;
+  try {
+    const out = await S.sample.json(prompt, { modelTier: 'complex', tools: [{
+      name: 'replay_policy', description: 'Validate a full policy YAML and replay the 12 regression deals. Returns schema errors, or the list of deals whose disposition or route changes.',
+      inputSchema: { type: 'object', properties: { policy_yaml: { type: 'string' } }, required: ['policy_yaml'] },
+      execute: ({ policy_yaml }) => { calls++; const r = replay(policy_yaml); $('#agentLog').textContent = `Agent tested a draft against the 12 deals (${calls} run${calls > 1 ? 's' : ''}): ${r.ok ? r.changed.length + ' deal(s) change' : r.errors.length + ' schema error(s)'}…`; return r.ok ? { ok: true, changed: r.changed } : r; } }] });
+    if (!out || typeof out.policy_yaml !== 'string') throw new Error('The agent returned no policy.');
+    showDraft({ title: String(out.title || 'Policy change'), summary: String(out.summary || ''), rationale: String(out.rationale || ''), risks: Array.isArray(out.risks) ? out.risks.map(String) : [], policy_yaml: out.policy_yaml.replace(/^```\w*\n?|```$/g, ''), via: 'agent', request: ask, tests: calls });
+    $('#agentLog').textContent = `Draft ready. The agent tested it ${calls} time${calls === 1 ? '' : 's'}. Review the impact before you submit it.`;
+  } catch (e) {
+    $('#agentLog').textContent = e && e.code === 'rate_limited' ? 'The agent is busy. Try again in a minute.' : e && e.code === 'not_granted' ? 'The agent was not allowed in this view.' : 'The agent could not finish: ' + (e && e.message || e);
+  } finally { btn.disabled = false; }
+}
+$('#runAgent').addEventListener('click', runAgent);
+$('#editYaml').addEventListener('click', () => showDraft({ title: 'Manual policy edit', summary: '', rationale: '', risks: [], policy_yaml: E.extractPolicyYaml(S.md), via: 'manual', request: '', tests: 0 }));
+
+function impactHtml(r) {
+  if (!r.ok) return `<div class="err">${r.errors.map(esc).join('\n')}</div>`;
+  const ch = r.impact.filter(x => x.changed);
+  if (!ch.length) return '<p class="small mute">No regression deal changes disposition, route or contribution.</p>';
+  return `<div class="scroll"><table class="diff"><thead><tr><th>Deal</th><th>Before</th><th>After</th><th>Route after</th></tr></thead><tbody>${ch.map(x => `<tr><td><b>${esc(x.id)}</b> ${esc(x.client)}</td>
+    <td><span class="pill ${pillClass(x.before.disposition)}">${esc(x.before.disposition)}</span></td><td><span class="pill ${pillClass(x.after.disposition)}">${esc(x.after.disposition)}</span></td>
+    <td class="small">${x.after.approvers.map(esc).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function showDraft(dr) {
+  S.draft = dr; const r = replay(dr.policy_yaml); const panel = $('#draftPanel'); panel.style.display = 'block';
+  panel.innerHTML = `<h3>${esc(dr.title)}</h3>${dr.summary ? `<p style="margin:4px 0">${esc(dr.summary)}</p>` : ''}${dr.rationale ? `<p class="small mute">${esc(dr.rationale)}</p>` : ''}
+    ${dr.risks.length ? `<ul class="small">${dr.risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <p class="small"><b>Replay on 12 deals:</b> v${esc(S.policy.version)} → v${esc(r.ok ? r.policy.version : '?')}</p><div id="draftImpact">${impactHtml(r)}</div>
+    <details${dr.via === 'manual' ? ' open' : ''}><summary>Policy YAML</summary><textarea id="draftYaml" style="min-height:280px;font-family:ui-monospace,monospace;font-size:13px">${esc(dr.policy_yaml)}</textarea></details>
+    <div class="row"><button id="draftRetest">Re-run replay</button><button id="draftPreview"${r.ok ? '' : ' disabled'}>Preview across the app</button><button class="primary" id="draftSubmit"${r.ok && S.db ? '' : ' disabled'}>Submit for approval</button></div>
+    ${S.db ? '' : '<p class="small mute">Sign in to submit proposals.</p>'}`;
+  $('#draftRetest').onclick = () => { dr.policy_yaml = $('#draftYaml').value; showDraft(dr); };
+  $('#draftPreview').onclick = () => { dr.policy_yaml = $('#draftYaml').value; const rr = replay(dr.policy_yaml); if (rr.ok) { S.preview = { policy: rr.policy, title: dr.title }; location.hash = 'requests'; renderAll(); } };
+  $('#draftSubmit').onclick = submitDraft;
+}
+async function submitDraft() {
+  const dr = S.draft; dr.policy_yaml = $('#draftYaml').value; const r = replay(dr.policy_yaml); if (!r.ok) return showDraft(dr);
+  const btn = $('#draftSubmit'); btn.disabled = true;
+  try {
+    await S.db.collection('proposals').add({ title: dr.title, summary: dr.summary, rationale: dr.rationale, risks: dr.risks, request: dr.request, via: dr.via, agent_tests: dr.tests,
+      from_version: S.policy.version, new_version: r.policy.version, policy_yaml: dr.policy_yaml, impact: r.changed, status: 'pending',
+      proposed_by: S.me || null, created_at: new Date().toISOString(), history: [{ at: new Date().toISOString(), by: S.me || null, event: 'submitted' }] });
+    $('#draftPanel').style.display = 'none'; $('#agentLog').textContent = 'Submitted. It is waiting for approval in the list.';
+  } catch (e) { btn.disabled = false; $('#agentLog').textContent = 'Could not save the proposal (' + (e.code || e.message) + ').'; }
+}
+async function decide(id, status) {
+  const p = S.proposals.find(x => x.id === id); if (!p) return;
+  const note = ($(`#note-${CSS.escape(id)}`) || {}).value || '';
+  const at = new Date().toISOString();
+  try { await S.db.doc('proposals/' + id).update({ status, decided_by: S.me || null, decided_at: at, decision_note: note, history: [...(p.history || []), { at, by: S.me || null, event: status, note }] }); }
+  catch (e) { $('#agentLog').textContent = 'Could not record the decision (' + (e.code || e.message) + ').'; }
+}
+async function renderProposals() {
+  const box = $('#props'); if (!S.db) { box.innerHTML = '<p class="small mute">Sign in to see proposals.</p>'; return; }
+  if (!S.proposals.length) { box.innerHTML = '<p class="small mute">No proposals yet. Draft one on the left.</p>'; return; }
+  const ids = [...new Set(S.proposals.flatMap(p => [p.proposed_by, p.decided_by]).filter(Boolean))];
+  if (S.user && ids.length) { try { S.names = await S.user.profiles(ids) || {}; } catch (e) {} }
+  const who = id => id ? ((S.names[id] && S.names[id].name) || 'Someone') : 'Someone';
+  const canDecide = !!S.db;
+  box.innerHTML = S.proposals.map(p => `<div class="prop"><div class="row" style="margin:0;justify-content:space-between"><h3>${esc(p.title)}</h3><span class="st st-${esc(p.status)}">${esc(p.status === 'approved' ? 'approved, queued for commit' : p.status)}</span></div>
+    <div class="meta">v${esc(p.from_version)} → v${esc(p.new_version)} · ${p.via === 'agent' ? `drafted by agent (${+p.agent_tests || 0} test runs)` : 'manual edit'} · proposed by <span data-n="${esc(p.proposed_by)}"></span> · ${esc(new Date(p.created_at).toLocaleString())}</div>
+    ${p.summary ? `<div>${esc(p.summary)}</div>` : ''}
+    ${(p.impact || []).length ? `<ul class="small">${p.impact.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="small mute">No regression deal changes.</p>'}
+    ${(p.risks || []).length ? `<div class="small mute">Risks: ${p.risks.map(esc).join(' · ')}</div>` : ''}
+    ${p.status === 'pending' && canDecide ? `<div class="row"><input id="note-${esc(p.id)}" placeholder="Decision note (optional)" style="flex:1;min-width:160px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><button data-a="approved" data-id="${esc(p.id)}" class="primary">Approve</button><button data-a="rejected" data-id="${esc(p.id)}">Reject</button><button data-pv="${esc(p.id)}">Preview</button></div>` : ''}
+    ${p.decided_at ? `<div class="small mute" style="margin-top:6px">${esc(p.status === 'rejected' ? 'Rejected' : 'Approved')} by <span data-n="${esc(p.decided_by)}"></span> · ${esc(new Date(p.decided_at).toLocaleString())}${p.decision_note ? ' · “' + esc(p.decision_note) + '”' : ''}</div>` : ''}
+    ${p.status === 'approved' ? '<div class="small" style="margin-top:6px">Next: the agent commits this version to GitHub, adds a changelog line and syncs it back here.</div>' : ''}
+    ${p.status === 'committed' ? `<div class="small" style="margin-top:6px">Committed${p.commit_sha ? ' as ' + esc(String(p.commit_sha).slice(0, 7)) : ''}. Now the live policy.</div>` : ''}</div>`).join('');
+  box.querySelectorAll('[data-n]').forEach(el => { el.textContent = who(el.dataset.n); });
+}
+$('#props').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) { b.disabled = true; decide(b.dataset.id, b.dataset.a); }
+  if (b.dataset.pv) { const p = S.proposals.find(x => x.id === b.dataset.pv); const r = p && replay(p.policy_yaml); if (r && r.ok) { S.preview = { policy: r.policy, title: p.title }; location.hash = 'requests'; renderAll(); } }
+});
+$('#previewOff').addEventListener('click', () => { S.preview = null; renderAll(); });
+
+/* ---------- routing + boot ---------- */
+const VIEWS = ['requests', 'deal', 'policy', 'agent'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'requests';
+  VIEWS.forEach(x => $('#v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
+  renderAll();
+}
+function renderAll() { if (!S.policy) return; renderHeader(); renderRequests(); if ($('#v-deal').classList.contains('on')) renderDeal(); renderPolicy(); }
+window.addEventListener('hashchange', route);
+
+function applyPolicyMd(md, sync) {
+  try { const p = parsePolicyMd(md); S.md = md; S.policy = p; S.sync = sync || null; renderAll(); }
+  catch (e) { $('#verText').textContent = 'Policy failed validation. Showing last good version.'; console.error(e); }
+}
+async function boot() {
+  try {
+    const [md, deals] = await Promise.all([fetch('policy.md').then(r => r.text()), fetch('requests.json').then(r => r.json())]);
+    S.deals = deals; if (!S.policy) applyPolicyMd(md, null); route();
+  } catch (e) { $('#verText').textContent = 'Could not load the seed policy.'; }
+  if (!window.claude || !window.claude.use) return;
+  claude.use('sample').then(s => { S.sample = s; if (!s) { $('#runAgent').disabled = true; $('#agentLog').textContent = 'The agent is unavailable in this view. You can still edit the YAML by hand.'; } });
+  claude.use('user').then(async u => { S.user = u; if (u) { try { S.me = await u.id(); } catch (e) {} } });
+  const db = await claude.use('db'); S.db = db; if (!db) { renderProposals(); return; }
+  const timer = setTimeout(() => { if (!S.sync) $('#verText').textContent = 'Policy v' + (S.policy ? S.policy.version : '?') + ' · seed copy (sync not reachable)'; }, 10000);
+  db.doc('policy/current').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    const d = snap.exists ? snap.data() : null;
+    if (d && typeof d.markdown === 'string') applyPolicyMd(d.markdown, { repo: String(d.repo || ''), commit_sha: String(d.commit_sha || ''), synced_at: d.synced_at || null });
+  }, () => clearTimeout(timer));
+  db.collection('proposals').orderBy('created_at', 'desc').limit(50).onSnapshot(snap => {
+    S.proposals = snap.docs.map(d => Object.assign({ id: d.id }, d.data())); renderProposals();
+  }, () => { $('#props').innerHTML = '<p class="small mute">Proposals could not be loaded.</p>'; });
+}
+boot();
+}
+</script>
+</body>
+</html>
