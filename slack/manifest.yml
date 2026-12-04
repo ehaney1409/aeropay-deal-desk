@@ -1,0 +1,38 @@
+# Slack app manifest for the Deal Desk (create at api.slack.com/apps → From a manifest).
+# Replace https://YOUR-REPLIT-APP with the deployed Replit URL. Requires a workspace admin to install.
+display_information:
+  name: Deal Desk
+  description: Submit pricing requests, see economics and routing, and approve exceptions.
+  background_color: "#202A35"
+features:
+  bot_user:
+    display_name: Deal Desk
+    always_online: true
+  slash_commands:
+    - command: /dealdesk
+      url: https://YOUR-REPLIT-APP/slack/commands
+      description: Open a pricing request or look one up (/dealdesk P-01)
+      usage_hint: "[request id]"
+      should_escape: false
+  shortcuts:
+    - name: Price this deal
+      type: message
+      callback_id: price_from_message
+      description: Start a pricing request from a message
+oauth_config:
+  scopes:
+    bot:
+      - commands          # /dealdesk
+      - chat:write        # post cards, asks and thread replies
+      - chat:write.public # post in #deal-desk without being invited
+      - users:read        # map Slack users to approver roles
+      - usergroups:read   # resolve @dd-finance etc. to members
+      - im:write          # DM sellers about revise / decline
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://YOUR-REPLIT-APP/slack/interactions
+    message_menu_options_url: https://YOUR-REPLIT-APP/slack/options   # HubSpot deal search for the intake form
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

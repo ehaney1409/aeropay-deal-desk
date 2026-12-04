@@ -1,0 +1,228 @@
+[
+  {
+    "event": "E-01",
+    "title": "Missing required field at submission (P-02)",
+    "messages": [
+      {
+        "channel": "Modal (inline error)",
+        "text": "Validation blocks submit",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":warning: *Steady transactions / month is required.* Nothing is calculated or routed until it is filled in. The modal stays open with the seller’s other entries kept."
+            }
+          }
+        ]
+      },
+      {
+        "channel": "#deal-desk",
+        "text": "Resubmission via API missing field",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":warning: *P-02 Copper Market v2 can’t be priced yet.* Projected transactions per month is missing. Nothing was calculated or routed. Seller B, add it and resubmit."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Fix request"
+                },
+                "action_id": "resubmit",
+                "value": "P-02",
+                "style": "primary"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Logged: validation failure, timestamp, requested correction."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "event": "E-02",
+    "title": "Terms changed after approval (P-05)",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "thread_of": "P-05 root",
+        "text": "P-05 v2",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":arrows_counterclockwise: *P-05 Atlas Trading is now v2:* rate 0.72% → 0.65%, requested by Seller D.\n:no_entry: Prior approvals voided. Quote release blocked."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "Margin -36.3% → *-47.8%*. Contribution -$79.4k → *-$95.7k* a month. *Decline as proposed.*"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "Re-routed to @dd-revenue @dd-finance @dd-risk"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Kept: v1 and v2 terms, the diff, the requester, the new calculation, the voided approvals."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "event": "E-03",
+    "title": "Risk rejects while Revenue is pending (P-03)",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "thread_of": "P-03 root",
+        "text": "Risk & Compliance rejected P-03",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":x: *Risk & Compliance rejected* by @risk-reviewer: “4.8% projected returns on a High-risk lender without a reserve”"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Any reject returns the request to the seller. Pending approvals are cancelled and the quote stays blocked."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "text": "Ask cancelled",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":no_entry_sign: ~Decision needed on P-03 Harbor Lending~ *Cancelled:* Risk & Compliance rejected. Nothing for Revenue to do unless the seller resubmits."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "event": "E-04",
+    "title": "Zapier times out updating HubSpot (P-11)",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "thread_of": "P-11 root",
+        "text": "Sync retrying",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":hourglass: *HubSpot stage update timed out* (run zap-4417). Retrying 3 times with backoff. Same idempotency key (P-11 v1 approved), so no duplicate updates. The seller sees “Approved, syncing to HubSpot.”"
+            }
+          }
+        ]
+      },
+      {
+        "channel": "#deal-desk-ops",
+        "text": "Sync failed",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":rotating_light: *P-11 sync failed after 3 retries.* Jira OPS ticket opened and Deal Desk paged. The contract stays blocked until HubSpot matches the approved record. Nightly reconciliation re-checks."
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Kept: job ID, error detail, retry log, reconciliation result."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "event": "E-05",
+    "title": "Partner share revised during negotiation (P-06)",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "thread_of": "P-06 root",
+        "text": "P-06 v2",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":handshake: *Partnerships proposes P-06 Juniper Platform v2:* partner share 20% → 25%."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "Margin 15.7% → *10.7%*. Partner payout $18.0k → $22.5k a month. Still *Revise terms*."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "Needs @dd-revenue @dd-finance @dd-partnerships @dd-risk to agree before anything goes back to the partner."
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Kept: revised economics, approval owners, partner-share history (20% → 25%)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

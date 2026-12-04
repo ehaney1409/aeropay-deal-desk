@@ -1,0 +1,2810 @@
+[
+  {
+    "id": "P-01",
+    "client": "Northstar Gaming",
+    "disposition": "Escalate",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-01 Northstar Gaming: Escalate",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-01 · Northstar Gaming · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":large_yellow_circle: *Escalate*  ·  Digital gaming · Medium risk · seller Seller A"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$152,000"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$67,120"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n44.2%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.00% + $0.20 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-finance"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-01"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-01"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-01"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-01 root",
+        "text": "@dd-finance decision needed on P-01",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-01 Northstar Gaming* (SLA 1 business day)\n• Contribution margin below threshold: 44.2% vs < 45.0%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +1.9 bps of TPV (about $2,327/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-01|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-01|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-01|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-01"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#deal-desk",
+        "thread_of": "P-01 root",
+        "text": "Counter scored",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":bulb: *Deal Desk counter for P-01:* 1.00% + $0.22, $40,000 minimum. Margin 44.2% → *45.3%*: Approve - within policy. If Northstar accepts, no Finance sign-off is needed."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Send counter to seller"
+                },
+                "action_id": "send_counter",
+                "value": "P-01",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Edit counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-01"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-02",
+    "client": "Copper Market",
+    "disposition": "Escalate",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-02 Copper Market: Escalate",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-02 · Copper Market · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":large_yellow_circle: *Escalate*  ·  Marketplace · Low risk · seller Seller B"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$34,750"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$11,443"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n32.9%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n0.80% + $0.15 · min $0"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Variable rate below floor\n• Fixed fee below floor\n• Monthly minimum below standard\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue   :hourglass_flowing_sand: @dd-finance"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-02"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-02"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-02"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-02 root",
+        "text": "@dd-revenue decision needed on P-02",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-02 Copper Market* (SLA 1 business day)\n• Variable rate below floor: 0.80% vs < 1.00%\n• Fixed fee below floor: $0.15 vs < $0.20\n• Monthly minimum below standard: $0 vs < $2,500"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +30.0 bps of TPV (about $10,488/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-02|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-02|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-02|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-02"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-02 root",
+        "text": "@dd-finance decision needed on P-02",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-02 Copper Market* (SLA 1 business day)\n• Contribution margin below threshold: 32.9% vs < 45.0%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +30.0 bps of TPV (about $10,488/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-02|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-02|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-02|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-02"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-03",
+    "client": "Harbor Lending",
+    "disposition": "Revise terms",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-03 Harbor Lending: Revise terms",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-03 · Harbor Lending · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":large_purple_circle: *Revise terms*  ·  Lending · High risk · seller Seller C"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$17,400"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$2,352"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n13.5%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.20% + $0.25 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Partner share above cap\n• High risk tier\n• Projected ACH return rate above threshold\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue   :hourglass_flowing_sand: @dd-finance   :hourglass_flowing_sand: @dd-partnerships   :hourglass_flowing_sand: @dd-risk"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-03"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-03"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-03"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-03 root",
+        "text": "@dd-revenue decision needed on P-03",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-03 Harbor Lending* (SLA 1 business day)\n• Revise terms: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +130.4 bps of TPV (about $15,651/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-03|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-03|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-03|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-03"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-03 root",
+        "text": "@dd-finance decision needed on P-03",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-03 Harbor Lending* (SLA 1 business day)\n• Partner share above cap: 20.0% vs > 15.0%\n• Contribution margin below threshold: 13.5% vs < 45.0%\n• Revise terms: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +130.4 bps of TPV (about $15,651/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-03|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-03|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-03|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-03"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-partnerships",
+        "thread_of": "P-03 root",
+        "text": "@dd-partnerships decision needed on P-03",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-partnerships *decision needed on P-03 Harbor Lending* (SLA 2 business days)\n• Partner share above cap: 20.0% vs > 15.0%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +130.4 bps of TPV (about $15,651/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-03|Partnerships",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-03|Partnerships",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-03|Partnerships"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-03"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-risk",
+        "thread_of": "P-03 root",
+        "text": "@dd-risk decision needed on P-03",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-risk *decision needed on P-03 Harbor Lending* (SLA 2 business days)\n• High risk tier: High\n• Projected ACH return rate above threshold: 4.80% vs > 2.50%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +130.4 bps of TPV (about $15,651/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-03|Risk & Compliance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-03|Risk & Compliance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-03|Risk & Compliance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-03"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "DM: Seller C",
+        "text": "P-03 needs new terms",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*P-03 Harbor Lending: Revise terms.* Margin 13.5% (floor 45%).\nFees need about +130 bps of TPV to clear the floor at these volumes."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Resubmit with new terms"
+                },
+                "action_id": "resubmit",
+                "value": "P-03",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask Deal Desk"
+                },
+                "action_id": "ask",
+                "value": "P-03"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-04",
+    "client": "Pine Retail",
+    "disposition": "Approve - within policy",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-04 Pine Retail: Approve - within policy",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-04 · Pine Retail · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":white_check_mark: *Approve - within policy*  ·  Retail · Low risk · seller Seller A"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$8,875"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$5,995"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n67.5%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.25% + $0.25 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• None. Within policy."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":lock: *Terms locked.* Quote unlocked in HubSpot."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-04"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-04"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-04"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-05",
+    "client": "Atlas Trading",
+    "disposition": "Decline as proposed",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-05 Atlas Trading: Decline as proposed",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-05 · Atlas Trading · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":red_circle: *Decline as proposed*  ·  Trading · High risk · seller Seller D"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$218,700"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n-$79,370"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n-36.3%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n0.72% + $0.09 · min $0"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Variable rate below floor\n• Fixed fee below floor\n• Monthly minimum below standard\n• High risk tier\n• Projected ACH return rate above threshold\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue   :hourglass_flowing_sand: @dd-finance   :hourglass_flowing_sand: @dd-risk"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-05"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-05"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-05"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-05 root",
+        "text": "@dd-revenue decision needed on P-05",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-05 Atlas Trading* (SLA 1 business day)\n• Variable rate below floor: 0.72% vs < 1.00%\n• Fixed fee below floor: $0.09 vs < $0.20\n• Monthly minimum below standard: $0 vs < $2,500\n• Decline as proposed: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +152.0 bps of TPV (about $395,078/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-05|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-05|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-05|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-05"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-05 root",
+        "text": "@dd-finance decision needed on P-05",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-05 Atlas Trading* (SLA 1 business day)\n• Contribution margin below threshold: -36.3% vs < 45.0%\n• Decline as proposed: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +152.0 bps of TPV (about $395,078/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-05|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-05|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-05|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-05"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-risk",
+        "thread_of": "P-05 root",
+        "text": "@dd-risk decision needed on P-05",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-risk *decision needed on P-05 Atlas Trading* (SLA 2 business days)\n• High risk tier: High\n• Projected ACH return rate above threshold: 5.40% vs > 2.50%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +152.0 bps of TPV (about $395,078/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-05|Risk & Compliance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-05|Risk & Compliance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-05|Risk & Compliance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-05"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "DM: Seller D",
+        "text": "P-05 needs new terms",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*P-05 Atlas Trading: Decline as proposed.* Margin -36.3% (floor 45%).\nFees need about +152 bps of TPV to clear the floor at these volumes."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Resubmit with new terms"
+                },
+                "action_id": "resubmit",
+                "value": "P-05",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask Deal Desk"
+                },
+                "action_id": "ask",
+                "value": "P-05"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-06",
+    "client": "Juniper Platform",
+    "disposition": "Revise terms",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-06 Juniper Platform: Revise terms",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-06 · Juniper Platform · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":large_purple_circle: *Revise terms*  ·  B2B platform · Medium risk · seller Seller C"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$90,000"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$14,140"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n15.7%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n0.90% + $0.20 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Variable rate below floor\n• Partner share above cap\n• Projected ACH return rate above threshold\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue   :hourglass_flowing_sand: @dd-finance   :hourglass_flowing_sand: @dd-partnerships   :hourglass_flowing_sand: @dd-risk"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-06"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-06"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-06"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-06 root",
+        "text": "@dd-revenue decision needed on P-06",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-06 Juniper Platform* (SLA 1 business day)\n• Variable rate below floor: 0.90% vs < 1.00%\n• Revise terms: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +94.1 bps of TPV (about $75,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-06|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-06|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-06|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-06"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-06 root",
+        "text": "@dd-finance decision needed on P-06",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-06 Juniper Platform* (SLA 1 business day)\n• Partner share above cap: 20.0% vs > 15.0%\n• Contribution margin below threshold: 15.7% vs < 45.0%\n• Revise terms: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +94.1 bps of TPV (about $75,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-06|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-06|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-06|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-06"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-partnerships",
+        "thread_of": "P-06 root",
+        "text": "@dd-partnerships decision needed on P-06",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-partnerships *decision needed on P-06 Juniper Platform* (SLA 2 business days)\n• Partner share above cap: 20.0% vs > 15.0%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +94.1 bps of TPV (about $75,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-06|Partnerships",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-06|Partnerships",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-06|Partnerships"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-06"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-risk",
+        "thread_of": "P-06 root",
+        "text": "@dd-risk decision needed on P-06",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-risk *decision needed on P-06 Juniper Platform* (SLA 2 business days)\n• Projected ACH return rate above threshold: 2.80% vs > 2.50%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +94.1 bps of TPV (about $75,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-06|Risk & Compliance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-06|Risk & Compliance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-06|Risk & Compliance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-06"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "DM: Seller C",
+        "text": "P-06 needs new terms",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*P-06 Juniper Platform: Revise terms.* Margin 15.7% (floor 45%).\nFees need about +94 bps of TPV to clear the floor at these volumes."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Resubmit with new terms"
+                },
+                "action_id": "resubmit",
+                "value": "P-06",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask Deal Desk"
+                },
+                "action_id": "ask",
+                "value": "P-06"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-07",
+    "client": "Meadow Wellness",
+    "disposition": "Escalate",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-07 Meadow Wellness: Escalate",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-07 · Meadow Wellness · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":large_yellow_circle: *Escalate*  ·  Services · Low risk · seller Seller B"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$1,725"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$1,149"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n66.6%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.25% + $0.25 · min $0"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Monthly minimum below standard"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-07"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-07"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-07"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-07 root",
+        "text": "@dd-revenue decision needed on P-07",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-07 Meadow Wellness* (SLA 1 business day)\n• Monthly minimum below standard: $0 vs < $2,500"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Margin 66.6%; contribution $1.1k/month."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-07|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-07|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-07|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-07"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-08",
+    "client": "Summit Subs",
+    "disposition": "Escalate",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-08 Summit Subs: Escalate",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-08 · Summit Subs · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":large_yellow_circle: *Escalate*  ·  Subscriptions · Medium risk · seller Seller D"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$30,700"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$11,986"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n39.0%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.10% + $0.15 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Fixed fee below floor\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue   :hourglass_flowing_sand: @dd-finance"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-08"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-08"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-08"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-08 root",
+        "text": "@dd-revenue decision needed on P-08",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-08 Summit Subs* (SLA 1 business day)\n• Fixed fee below floor: $0.15 vs < $0.20"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +16.6 bps of TPV (about $3,325/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-08|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-08|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-08|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-08"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-08 root",
+        "text": "@dd-finance decision needed on P-08",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-08 Summit Subs* (SLA 1 business day)\n• Contribution margin below threshold: 39.0% vs < 45.0%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +16.6 bps of TPV (about $3,325/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-08|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-08|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-08|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-08"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-09",
+    "client": "Drift Travel",
+    "disposition": "Approve - within policy",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-09 Drift Travel: Approve - within policy",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-09 · Drift Travel · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":white_check_mark: *Approve - within policy*  ·  Travel · Low risk · seller Seller A"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$75,000"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$42,800"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n57.1%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.25% + $0.25 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• None. Within policy."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":lock: *Terms locked.* Quote unlocked in HubSpot."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-09"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-09"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-09"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-10",
+    "client": "Cedar Wallet",
+    "disposition": "Decline as proposed",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-10 Cedar Wallet: Decline as proposed",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-10 · Cedar Wallet · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":red_circle: *Decline as proposed*  ·  Fintech · High risk · seller Seller C"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$216,000"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n-$43,260"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n-20.0%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n0.85% + $0.15 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• Variable rate below floor\n• Fixed fee below floor\n• Partner share above cap\n• High risk tier\n• Projected ACH return rate above threshold\n• Contribution margin below threshold"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Waiting on*\n:hourglass_flowing_sand: @dd-revenue   :hourglass_flowing_sand: @dd-finance   :hourglass_flowing_sand: @dd-partnerships   :hourglass_flowing_sand: @dd-risk"
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-10"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-10"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-10"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-revenue",
+        "thread_of": "P-10 root",
+        "text": "@dd-revenue decision needed on P-10",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-revenue *decision needed on P-10 Cedar Wallet* (SLA 1 business day)\n• Variable rate below floor: 0.85% vs < 1.00%\n• Fixed fee below floor: $0.15 vs < $0.20\n• Decline as proposed: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +223.0 bps of TPV (about $401,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-10|Revenue",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-10|Revenue",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-10|Revenue"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-10"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-finance",
+        "thread_of": "P-10 root",
+        "text": "@dd-finance decision needed on P-10",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-finance *decision needed on P-10 Cedar Wallet* (SLA 1 business day)\n• Partner share above cap: 20.0% vs > 15.0%\n• Contribution margin below threshold: -20.0% vs < 45.0%\n• Decline as proposed: agree the counter before it goes back to the seller"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +223.0 bps of TPV (about $401,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-10|Finance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-10|Finance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-10|Finance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-10"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-partnerships",
+        "thread_of": "P-10 root",
+        "text": "@dd-partnerships decision needed on P-10",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-partnerships *decision needed on P-10 Cedar Wallet* (SLA 2 business days)\n• Partner share above cap: 20.0% vs > 15.0%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +223.0 bps of TPV (about $401,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-10|Partnerships",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-10|Partnerships",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-10|Partnerships"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-10"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "#dd-risk",
+        "thread_of": "P-10 root",
+        "text": "@dd-risk decision needed on P-10",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "@dd-risk *decision needed on P-10 Cedar Wallet* (SLA 2 business days)\n• High risk tier: High\n• Projected ACH return rate above threshold: 4.10% vs > 2.50%"
+            }
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "To clear the margin floor, fees need +223.0 bps of TPV (about $401,314/month)."
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Approve"
+                },
+                "action_id": "approve",
+                "value": "P-10|Risk & Compliance",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Reject"
+                },
+                "action_id": "reject",
+                "value": "P-10|Risk & Compliance",
+                "style": "danger"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask a question"
+                },
+                "action_id": "ask",
+                "value": "P-10|Risk & Compliance"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-10"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "channel": "DM: Seller C",
+        "text": "P-10 needs new terms",
+        "blocks": [
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*P-10 Cedar Wallet: Decline as proposed.* Margin -20.0% (floor 45%).\nFees need about +223 bps of TPV to clear the floor at these volumes."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Resubmit with new terms"
+                },
+                "action_id": "resubmit",
+                "value": "P-10",
+                "style": "primary"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Ask Deal Desk"
+                },
+                "action_id": "ask",
+                "value": "P-10"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-11",
+    "client": "Alloy Sports",
+    "disposition": "Approve - within policy",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-11 Alloy Sports: Approve - within policy",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-11 · Alloy Sports · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":white_check_mark: *Approve - within policy*  ·  Digital gaming · Medium risk · seller Seller D"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$283,000"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$129,760"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n45.9%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.05% + $0.20 · min $5,000"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• None. Within policy."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":lock: *Terms locked.* Quote unlocked in HubSpot."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-11"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-11"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-11"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P-12",
+    "client": "Elm Education",
+    "disposition": "Approve - within policy",
+    "messages": [
+      {
+        "channel": "#deal-desk",
+        "text": "P-12 Elm Education: Approve - within policy",
+        "blocks": [
+          {
+            "type": "header",
+            "text": {
+              "type": "plain_text",
+              "text": "P-12 · Elm Education · v1"
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":white_check_mark: *Approve - within policy*  ·  Education · Low risk · seller Seller B"
+            }
+          },
+          {
+            "type": "section",
+            "fields": [
+              {
+                "type": "mrkdwn",
+                "text": "*Fees / month*\n$12,250"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Contribution / month*\n$8,312"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Margin*\n67.9%"
+              },
+              {
+                "type": "mrkdwn",
+                "text": "*Terms*\n1.25% + $0.25 · min $2,500"
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": "*Why*\n• None. Within policy."
+            }
+          },
+          {
+            "type": "section",
+            "text": {
+              "type": "mrkdwn",
+              "text": ":lock: *Terms locked.* Quote unlocked in HubSpot."
+            }
+          },
+          {
+            "type": "actions",
+            "elements": [
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Open in Deal Desk"
+                },
+                "action_id": "open_request",
+                "value": "P-12"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Propose counter"
+                },
+                "action_id": "propose_counter",
+                "value": "P-12"
+              },
+              {
+                "type": "button",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Withdraw"
+                },
+                "action_id": "withdraw",
+                "value": "P-12"
+              }
+            ]
+          },
+          {
+            "type": "context",
+            "elements": [
+              {
+                "type": "mrkdwn",
+                "text": "Policy v1.0.0 · steady state at full ramp · year-one and scenarios in the app"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

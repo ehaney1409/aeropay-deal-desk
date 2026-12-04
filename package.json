@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Policy-as-code for Aeropay enterprise pricing approvals (fictional case).",
-  "scripts": { "check": "node scripts/check-policy.js", "snapshot": "node scripts/check-policy.js --update-snapshot" },
-  "dependencies": { "js-yaml": "4.1.0" }
+  "scripts": {
+    "check": "node scripts/check-policy.js",
+    "snapshot": "node scripts/check-policy.js --update-snapshot",
+    "slack:simulate": "node scripts/simulate-slack.js"
+  },
+  "dependencies": {
+    "js-yaml": "4.1.0"
+  }
 }

@@ -1,0 +1,200 @@
+{
+  "type": "modal",
+  "callback_id": "pricing_request",
+  "title": {
+    "type": "plain_text",
+    "text": "Pricing request"
+  },
+  "submit": {
+    "type": "plain_text",
+    "text": "Price it"
+  },
+  "close": {
+    "type": "plain_text",
+    "text": "Cancel"
+  },
+  "blocks": [
+    {
+      "type": "input",
+      "block_id": "deal",
+      "label": {
+        "type": "plain_text",
+        "text": "HubSpot deal"
+      },
+      "element": {
+        "type": "external_select",
+        "action_id": "deal",
+        "min_query_length": 2
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "steady_tpv",
+      "label": {
+        "type": "plain_text",
+        "text": "Steady TPV ($ / month)"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "steady_tpv"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "steady_txns",
+      "label": {
+        "type": "plain_text",
+        "text": "Steady transactions / month"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "steady_txns"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "variable_rate",
+      "label": {
+        "type": "plain_text",
+        "text": "Variable rate (%)"
+      },
+      "hint": {
+        "type": "plain_text",
+        "text": "Standard 1.25%"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "variable_rate"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "fixed_fee",
+      "label": {
+        "type": "plain_text",
+        "text": "Fixed fee ($ / txn)"
+      },
+      "hint": {
+        "type": "plain_text",
+        "text": "Standard $0.25"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "fixed_fee"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "monthly_minimum",
+      "label": {
+        "type": "plain_text",
+        "text": "Monthly minimum ($)"
+      },
+      "hint": {
+        "type": "plain_text",
+        "text": "Standard $2,500"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "monthly_minimum"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "partner_share",
+      "label": {
+        "type": "plain_text",
+        "text": "Partner share (%)"
+      },
+      "hint": {
+        "type": "plain_text",
+        "text": "0 if direct"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "partner_share"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "return_rate",
+      "label": {
+        "type": "plain_text",
+        "text": "Projected ACH return rate (%)"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "return_rate"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "launch_month",
+      "label": {
+        "type": "plain_text",
+        "text": "Launch month (1–12)"
+      },
+      "element": {
+        "type": "number_input",
+        "is_decimal_allowed": true,
+        "action_id": "launch_month"
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "risk_tier",
+      "label": {
+        "type": "plain_text",
+        "text": "Risk tier"
+      },
+      "element": {
+        "type": "static_select",
+        "action_id": "risk_tier",
+        "options": [
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Low"
+            },
+            "value": "Low"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "Medium"
+            },
+            "value": "Medium"
+          },
+          {
+            "text": {
+              "type": "plain_text",
+              "text": "High"
+            },
+            "value": "High"
+          }
+        ]
+      }
+    },
+    {
+      "type": "input",
+      "block_id": "notes",
+      "optional": true,
+      "label": {
+        "type": "plain_text",
+        "text": "Context for approvers"
+      },
+      "element": {
+        "type": "plain_text_input",
+        "action_id": "notes",
+        "multiline": true
+      }
+    }
+  ]
+}
