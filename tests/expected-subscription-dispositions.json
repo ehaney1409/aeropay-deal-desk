@@ -1,0 +1,74 @@
+{
+  "policy_version": "1.0.1",
+  "results": [
+    {
+      "id": "SAAS-A",
+      "disposition": "Approve - within policy",
+      "approvers": [
+        "Deal Desk"
+      ],
+      "mrr": 2840.5,
+      "arr": 34086,
+      "contract_value": 34086
+    },
+    {
+      "id": "SAAS-B",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Revenue"
+      ],
+      "mrr": 2541.5,
+      "arr": 30498,
+      "contract_value": 30498
+    },
+    {
+      "id": "SAAS-C",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance"
+      ],
+      "mrr": 2242.5,
+      "arr": 26910,
+      "contract_value": 26910
+    },
+    {
+      "id": "SAAS-D",
+      "disposition": "Escalate",
+      "approvers": [
+        "Deal Desk",
+        "Partnerships",
+        "Risk & Compliance"
+      ],
+      "mrr": 2840.5,
+      "arr": 34086,
+      "contract_value": 34086
+    },
+    {
+      "id": "SAAS-E",
+      "disposition": "Revise terms",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance"
+      ],
+      "mrr": 1794,
+      "arr": 21528,
+      "contract_value": 21528
+    },
+    {
+      "id": "SAAS-F",
+      "disposition": "Decline as proposed",
+      "approvers": [
+        "Deal Desk",
+        "Revenue",
+        "Finance"
+      ],
+      "mrr": 1345.5,
+      "arr": 16146,
+      "contract_value": 16146
+    }
+  ]
+}
