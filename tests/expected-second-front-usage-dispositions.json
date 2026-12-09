@@ -1,0 +1,71 @@
+{
+  "policy_version": "1.0.1",
+  "results": [
+    {
+      "id": "USAGE-A",
+      "disposition": "Approve - within policy",
+      "approvers": [],
+      "projected_monthly_bill": 18500,
+      "minimum_contract_value": 469000,
+      "projected_contract_value": 469000,
+      "margin_pct": 73.8
+    },
+    {
+      "id": "USAGE-B",
+      "disposition": "Escalate",
+      "approvers": [
+        "Revenue",
+        "Finance"
+      ],
+      "projected_monthly_bill": 18500,
+      "minimum_contract_value": 469000,
+      "projected_contract_value": 469000,
+      "margin_pct": 73.8
+    },
+    {
+      "id": "USAGE-C",
+      "disposition": "Escalate",
+      "approvers": [
+        "Risk & Compliance"
+      ],
+      "projected_monthly_bill": 18500,
+      "minimum_contract_value": 469000,
+      "projected_contract_value": 469000,
+      "margin_pct": 71.86
+    },
+    {
+      "id": "USAGE-D",
+      "disposition": "Escalate",
+      "approvers": [
+        "Revenue",
+        "Finance"
+      ],
+      "projected_monthly_bill": 18500,
+      "minimum_contract_value": 469000,
+      "projected_contract_value": 469000,
+      "margin_pct": 73.8
+    },
+    {
+      "id": "USAGE-E",
+      "disposition": "Revise terms",
+      "approvers": [
+        "Finance"
+      ],
+      "projected_monthly_bill": 18500,
+      "minimum_contract_value": 469000,
+      "projected_contract_value": 469000,
+      "margin_pct": 0.83
+    },
+    {
+      "id": "USAGE-F",
+      "disposition": "Decline as proposed",
+      "approvers": [
+        "Finance"
+      ],
+      "projected_monthly_bill": 18500,
+      "minimum_contract_value": 469000,
+      "projected_contract_value": 469000,
+      "margin_pct": -123.49
+    }
+  ]
+}
